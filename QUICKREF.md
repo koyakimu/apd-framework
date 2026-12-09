@@ -8,7 +8,7 @@
 | **Spec** | Human + AI | AI drafts → human reviews | `docs/apd/spec-*.md` + `docs/apd/decisions.md` | Human agreement |
 | **Plan** | Human + AI | Present the design of a change that gets no Spec in the conversation → human reviews | Conversation + PR body | Human agreement |
 | **Build** | AI autonomous | Implementation + tests + PR | `src/` + `tests/` + PR (with "How to try it") | Completion condition met (when using `/goal`, the evaluator converges) |
-| **Hands-on check** | Human | Try it on a real device | merge or send back | Human judgement |
+| **Hands-on check** | Human | Try it on a real device | merge, or next cycle | Human judgement |
 
 ## Skill flow
 
@@ -27,7 +27,7 @@
 ③ Build
    └→ Approve with something like "go ahead and implement this" → the AI starts implementing on the spot (does not stop midway; no command needed)
    └→ Run in auto mode (convention)
-   └→ Only when you want a long unattended run, use /apd:go to build a /goal condition and paste it
+   └→ Only when you want a long unattended run, ask for a /goal condition (apd:go assembles it) and paste it in auto mode
    └→ If parallelization is needed, use subagent / agent teams / dynamic workflows / /batch
    └→ On completion, "How to try it" is written in the PR body
 
@@ -62,7 +62,7 @@ The AI normally offers the next step on its own at milestones (`.claude/rules/ap
 ### Hands-on check: accept
 - Follow "How to try it" in the PR body and try it on a real device
 - Check that the working deliverable is as expected
-- If OK, merge; if NG, send back (next cycle)
+- If OK, merge; if NG, move to the next cycle (fix the Spec → Build)
 - **No code review is required**
 
 ## Decision flow
@@ -72,7 +72,7 @@ Is it written in CLAUDE.md?
   ├─ Yes → follow it
   └─ No → can the leader agent decide?
               ├─ Yes → the leader decides
-              └─ No → escalate as part of the hands-on check after completion
+              └─ No → raise it in the Spec up front, or confirm it at the hands-on check and fix the Spec in the next cycle
 ```
 
 ## File layout (3 kinds)
@@ -96,7 +96,7 @@ docs/apd/
 | Autonomous Build loop | `/goal` |
 | Isolating side tasks | subagent (`isolation: "worktree"` if needed) |
 | Multi-session coordination | agent teams (experimental, disabled by default; requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`) |
-| Large-scale parallelization | `/batch` (stops once after decomposition to ask for approval of the plan; requires a git repository) |
+| Large-scale parallelization | `/batch` (stops once after decomposition to ask for approval of the plan; requires a git repository or a `WorktreeCreate` hook) |
 | Scripted large-scale fan-out | dynamic workflows (start by including `ultracode` in the prompt or asking to do it "with a workflow"; check running runs with `/workflows`) |
 | In-session todo | Task tools (`TaskCreate` etc.). Not provided by default on Opus 4.8 / Sonnet 5 / Fable 5 / Mythos 5 and later; the model tracks multi-step work itself |
 | Accumulated knowledge | auto memory |

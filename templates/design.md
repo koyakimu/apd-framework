@@ -1,9 +1,9 @@
-<!-- Design document template: structure based on Amazon PR/FAQ -->
-
 ---
 project_name: "{project name}"
 version: 1
 ---
+
+<!-- Design document template: structure based on Amazon PR/FAQ -->
 
 # {project name}
 

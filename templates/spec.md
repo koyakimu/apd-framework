@@ -1,6 +1,3 @@
-<!-- Spec template: YAML frontmatter + Markdown -->
-<!-- Canonical Spec format (referenced from rules/apd/03-documents.md) -->
-
 ---
 spec_id: "{CONTEXT_ID}-{NNN}"   # e.g. OM-001
 context: "{context name}"       # e.g. order-management
@@ -11,6 +8,9 @@ decision_refs: []
 # - D-001
 # - D-002
 ---
+
+<!-- Spec template: YAML frontmatter + Markdown -->
+<!-- Canonical Spec format (referenced from rules/apd/03-documents.md) -->
 
 ## User Story
 

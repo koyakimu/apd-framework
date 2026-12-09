@@ -1,9 +1,9 @@
-<!-- Cross-context scenario template -->
-<!-- Defines data flows and integration scenarios that span multiple contexts -->
-
 ---
 version: 1
 ---
+
+<!-- Cross-context scenario template -->
+<!-- Defines data flows and integration scenarios that span multiple contexts -->
 
 ## Scenario XC-001: {scenario title}
 

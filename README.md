@@ -62,7 +62,7 @@ See `QUICKREF.md` for details and `APD-FRAMEWORK.md` for the design principles.
 
 ## Language
 
-The plugin's skills, rules and templates are written in English, but APD works in **your** language: Claude converses in the language you write in, and writes the Design, Specs, decisions, Plans, PR descriptions and issues in that language too, keeping the templates' section names (such as `## Acceptance Criteria`), IDs and frontmatter keys as they are. When it edits an existing file such as your CLAUDE.md, it keeps that file's language.
+The plugin's skills, rules, templates and reference docs are written in English, but APD works in **your** language: Claude converses in the language you write in, and writes the Design, Specs, decisions, Plans, PR descriptions and issues in that language too, keeping the templates' section names (such as `## Acceptance Criteria`), IDs and frontmatter keys as they are. When it edits an existing file such as your CLAUDE.md, it keeps that file's language.
 
 ## Evaluation scenarios
 
@@ -72,7 +72,7 @@ The plugin's skills, rules and templates are written in English, but APD works i
 claude plugin eval . --scaffold --allow-tools Write Edit --threshold 0.8 --max-cost-usd 10
 ```
 
-Add `--model` to try a different model. Add `--case <name>` to run one case (if given more than once, only the last one applies). If you change the fixture, edit `evals/_fixture/fixture.sh` and copy it to each case with `scripts/sync-eval-fixtures.sh`.
+Add `--model` to try a different model. Add `--case <glob>` to run the cases whose names match (e.g. `--case typo`, `--case '*-plan'`). If you change the fixture, edit `evals/_fixture/fixture.sh` and copy it to each case with `scripts/sync-eval-fixtures.sh`.
 
 ## Plugin layout
 
