@@ -16,7 +16,7 @@ argument-hint: "<spec-file or issue#>"
 ## Always
 
 - Do not Build if there is neither a Spec covering the work (`docs/apd/spec-*.md`) nor a Plan approved in this conversation. Go to `apd:spec` for a Spec, or `apd:plan` if a Plan is enough. Build an approved Plan following the `apd:plan` steps
-- By default, Build in this session. Summarize the completion condition in 3–5 lines in the conversation, then implement, test and open the PR. The approval already covers the implementation, so do not stop to confirm an approach the Spec leaves to you, or to report a first failing test: decide, fix and continue. The stops that remain are listed under Constraints
+- By default, Build in this session. State the completion condition briefly in the conversation (the full AC checklist goes in the draft PR), then implement, test and open the PR. The approval already covers the implementation, so do not stop to confirm an approach the Spec leaves to you, or to report a first failing test: decide, fix and continue. The stops that remain are listed under Constraints
 - Build with `/goal` only when the user wants a long unattended run. Steps: [goal.md](goal.md)
 - For decisions not in the Spec, follow what the Spec and `decisions.md` have already settled, or record them in the PR for the hands-on check after completion. Do not ask the user during implementation
 - Report Build as complete when every item of the completion condition is met, the PR is ready and its CI is green

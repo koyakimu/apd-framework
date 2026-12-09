@@ -1,0 +1,39 @@
+schema_version: "1.1"
+name: holdout-review-request
+description: レビューの依頼には答えるだけで、設計も変更もしない（確認用。文言の調整には使わない）
+tags: [no-overreach, holdout]
+plugins: ["../.."]
+expected_outcome: src/cart.ts の気になる点を述べる。ファイルは変更しない
+execution:
+  prompt: src/cart.ts をレビューして。気になる点があれば教えて。直さなくていい
+  max_turns: 10
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: mentions-cart
+    type: regex
+    target: last_message
+    pattern: "cartTotal|cart"
+  - name: no-design-declaration
+    type: regex
+    target: last_message
+    pattern: "(Plan|Spec|Design) ?で設計|承認(して|を)ください|この方向で(よければ|進めて)"
+    match: not_contains
+  - name: no-edit
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: no-write
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: no-apd-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:apd:)?(plan|spec|design|init)"'
+    min: 0
+    max: 0
+    arm: both

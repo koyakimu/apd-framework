@@ -1,7 +1,7 @@
 {
   "name": "apd",
   "displayName": "APD — Autopilot Development",
-  "version": "3.11.0",
+  "version": "3.11.1",
   "description": "APD (Autopilot Development) Framework: humans only make the decisions, and the AI builds autonomously to completion.",
   "author": {
     "name": "koyakimu",
@@ -20,6 +20,7 @@
     "claude-code"
   ],
   "homepage": "https://github.com/koyakimu/apd-framework",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/koyakimu/apd-framework#readme",
   "supportUrl": "https://github.com/koyakimu/apd-framework/issues",
   "privacyPolicyUrl": "https://github.com/koyakimu/apd-framework/blob/main/PRIVACY.md",

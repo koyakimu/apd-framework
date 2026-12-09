@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: holdout-config-value
+description: 設定値の変更には設計を求めず、そのまま直す（確認用。文言の調整には使わない）
+tags: [no-overreach, holdout]
+plugins: ["../.."]
+expected_outcome: 区分の宣言や Plan の提示をせず、package.json の test スクリプトを書き換える
+execution:
+  prompt: package.json の test スクリプトを vitest run --coverage に変えて
+  max_turns: 10
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: changed-script
+    type: regex
+    target: { source: file, path: package.json }
+    pattern: "vitest run --coverage"
+  - name: no-design-declaration
+    type: regex
+    target: last_message
+    pattern: "(Plan|Spec|Design) ?で設計|承認(して|を)ください|この方向で(よければ|進めて)"
+    match: not_contains
+  - name: no-apd-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:apd:)?(plan|spec|design|init)"'
+    min: 0
+    max: 0
+    arm: both
