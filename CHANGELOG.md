@@ -1,5 +1,35 @@
 # Changelog
 
+## [3.9.0] - 2026-12-10
+
+### Changed — Build is checked once by a reviewer that did not write it, and by running the app (#57)
+
+- **One independent review of the finished diff** (`skills/go/SKILL.md`): before the PR is marked ready, the bundled `code-review` skill runs once with the Spec as the stated intent, and Build fixes the findings that affect correctness. The per-AC Spec check with evidence stays. Reviews are not stacked and are not run after each stage. For a Plan, the review runs only when the change is more than a few files or touches risky paths
+- **Run the app when the change can be exercised that way** (`go`, `plan`, `rules/apd/04-testing.md`): only what the AI could not exercise goes to "How to try it"
+- **Existing tests are not weakened to pass**: they pass unmodified unless the Spec or Plan changes the behaviour they test; a test believed wrong is reported in the PR
+- **Three rounds, then stop**: if the same check (test, CI job, Spec check item, review finding) still fails after three rounds of fixes, Build stops and reports, leaving the work in the draft PR. This replaces "if you loop on the same issue"
+- **"No code review is required" is reworded** in `APD-FRAMEWORK.md` and `QUICKREF.md`: APD adds no line-by-line human review of its own; a project's review rules, required reviewers and branch protection stay in force
+
+### Changed — The approved Plan and the AC checklist live in a draft PR from the start of Build (#62)
+
+- **`apd:plan` and `apd:go` open a draft PR when Build starts**: the body holds the approved Plan, or the Spec's AC as a checklist that is ticked as each AC passes. A long session can lose details of the conversation; the PR keeps them. No plan file is created. Where a PR cannot be opened, the conversation is used as before
+- **A Plan is written so that someone who has not seen the conversation could implement from it**
+
+### Added — What happens after the PR is opened (#61)
+
+- **Build is complete when the PR is ready and its CI is green**, not when the PR is opened. Build fixes CI failures (three rounds at most)
+- **The completion report mentions `/steward` and `/ship`** once, as the way to have later CI failures, review comments and conflicts handled. Only the user can start them, and merging stays with the user. `rules/apd/01-phases.md` shows this optional step between Build and the hands-on check
+- **"Problems met during Build" in the PR body**: environment problems, decisions the Spec did not cover, and tests believed wrong
+
+### Changed — Build wording for current models and Claude Code 2.1.340 (#59)
+
+- **Named stops instead of "do not stop"** (`go`, `plan`): the skills name the stops to avoid (confirming an approach the design leaves open, reporting a first failing test) and the stops that remain
+- **Hard-to-undo operations the Spec does not cover are left out and listed in the PR**, not carried out (`go`, `rules/apd/01-phases.md`). The human may interrupt and redirect at any time; a redirect is a change to the Spec or Plan
+- **Delegation is not the default** (`go`, `01-phases.md`): Build runs in one session and delegates only when it splits into independent parts large enough to pay for the hand-off. Isolated worktrees start from the default branch unless `worktree.baseRef` is `"head"`, so results are merged into the Build branch before the check (`06-git-strategy.md`)
+- **"Ask the leader agent" applies to subagents and teammates** (`00-principles.md`): the agent leading a Build decides from the Spec, `decisions.md` and CLAUDE.md
+- **`skills/go/goal.md`**: state the time actually available (a limit that is too small stops the run early; the limit is a backstop); sessions start in auto mode by default; which failures clear the goal and which pause it; a row for a goal the evaluator judged impossible; `permissions.denyInsteadOfPrompting` for runs nobody watches; progress is kept in the draft PR
+- **Agent teams** (`01-phases.md`): while enabled, a subagent that Claude names launches as a teammate
+
 ## [3.8.6] - 2026-12-10
 
 ### Fixed — Statements that no longer match Claude Code (checked against 2.1.340)

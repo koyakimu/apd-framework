@@ -6,8 +6,8 @@
 |---------|---------|---------|--------|------------|
 | **Intent** | Human + AI | Write the Design document through dialogue | `docs/apd/design.md` | Human agreement |
 | **Spec** | Human + AI | AI drafts → human reviews | `docs/apd/spec-*.md` + `docs/apd/decisions.md` | Human agreement |
-| **Plan** | Human + AI | Present the design of a change that gets no Spec in the conversation → human reviews | Conversation + PR body | Human agreement |
-| **Build** | AI autonomous | Implementation + tests + PR | `src/` + `tests/` + PR (with "How to try it") | Completion condition met (when using `/goal`, the evaluator converges) |
+| **Plan** | Human + AI | Present the design of a change that gets no Spec in the conversation → human reviews | Conversation, then the draft PR body | Human agreement |
+| **Build** | AI autonomous | Implementation + tests + PR | `src/` + `tests/` + PR (draft from the start; "How to try it" and green CI at the end) | Completion condition met (when using `/goal`, the evaluator converges) |
 | **Hands-on check** | Human | Try it on a real device | merge, or next cycle | Human judgement |
 
 ## Skill flow
@@ -29,7 +29,9 @@
    └→ Run in auto mode (convention)
    └→ Only when you want a long unattended run, ask for a /goal condition (apd:go assembles it) and paste it in auto mode
    └→ If parallelization is needed, use subagent / agent teams / dynamic workflows / /batch
-   └→ On completion, "How to try it" is written in the PR body
+   └→ A draft PR is opened at the start (it holds the Plan, or the Spec's AC checklist); the AI reviews the finished diff once
+   └→ On completion, "How to try it" is written in the PR body and CI is green
+   └→ Optional: type /steward (or /ship) to have later CI failures and review comments handled
 
 ④ Hands-on check
    └→ The human follows the PR's "How to try it" and tries it on a real device
@@ -63,7 +65,7 @@ The AI normally offers the next step on its own at milestones (`.claude/rules/ap
 - Follow "How to try it" in the PR body and try it on a real device
 - Check that the working deliverable is as expected
 - If OK, merge; if NG, move to the next cycle (fix the Spec → Build)
-- **No code review is required**
+- APD adds no line-by-line code review of its own (the AI reviews the finished diff once); your project's review rules still apply
 
 ## Decision flow
 
