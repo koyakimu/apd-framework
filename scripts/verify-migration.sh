@@ -240,6 +240,12 @@ if [[ -d ".claude/rules/apd" ]]; then
   else
     ok ".claude/rules/apd/ has no pre-3.4.0 goal/Task-tool wording"
   fi
+  # Rule files the plugin no longer ships (still loaded every session if left behind)
+  if [[ -f ".claude/rules/apd/05-deliverable-preview.md" ]]; then
+    fail ".claude/rules/apd/05-deliverable-preview.md is no longer part of the rules (moved into the apd:spec skill in 3.11.0) — delete it"
+  else
+    ok ".claude/rules/apd/ has no removed rule files"
+  fi
   # Compare against the installed plugin rules when available
   # (CLAUDE_PLUGIN_ROOT is not set in commands Claude runs, so locate the plugin from this script)
   PLUGIN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

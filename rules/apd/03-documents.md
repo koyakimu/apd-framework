@@ -21,7 +21,7 @@ docs/apd/
 - Do not create subdirectories
 - Files are added **only when building a new feature** (an essential increase, so acceptable)
 - When a feature is removed, remove that feature's Spec too (this is the only "deletion")
-- Add `docs/apd/preview-{feature}/` only when creating deliverable previews (optional; see `05-deliverable-preview.md`)
+- Add `docs/apd/preview-{feature}/` only when creating deliverable previews (the `apd:spec` skill says when)
 - Add `docs/apd/cross-context-scenarios.md` only when data flow between contexts is complex (optional; name it differently from `spec-*.md` so it is not confused with Specs that are build targets)
 
 ### Naming guidelines
@@ -48,18 +48,7 @@ Do not place a "human dashboard (INDEX etc.)" in `docs/apd/`. It adds things to 
 - Do not read credentials or tokens to decide. If a tracker command fails (e.g. not signed in), tell the user and append to `docs/apd/todo.md` instead
 - Where the tracker supports labels, classify items with `apd:todo` / `apd:scope-out`
 
-## Spec format
+## Formats
 
-Markdown with YAML frontmatter; the canonical format is the APD plugin's `templates/spec.md` (`apd:spec` gives the full path). Frontmatter: `spec_id`, `context`, `version`, `issue_ref`, `title`, `decision_refs`. Sections: User Story / Acceptance Criteria (AC-001… in Given/When/Then; measurable non-functional ones as AC-NFR-xxx) / UI Description / Context Boundary / Test Strategy (AC Coverage table) / Deliverable Previews / Delegated Non-Functional Requirements / Notes.
-
-### Updating a Spec
-
-For bug fixes and spec changes, **edit the existing Spec directly**:
-
-1. Fix or add the relevant AC
-2. Bump `version` in the frontmatter
-3. Write the reason for the change in the git commit message (do not leave diffs in a separate file)
-
-## decisions.md format
-
-Append technical choices and design decisions to the single `docs/apd/decisions.md` (starting with a `# Decisions` heading), newest on top, in the format of the APD plugin's `templates/decision.md`: `## D-{NNN}: {title}` with Date / Context / Options (proposed by the AI) / AI Recommendation / Decision and Reason (the user's choice, taken from the conversation and written by the AI) / Refs. To reference a decision from a Spec, use an anchor such as `decisions.md#d-001`.
+- **Spec**: Markdown with YAML frontmatter, in the format of the APD plugin's `templates/spec.md` (`apd:spec` gives the full path and the steps). To change a Spec, edit it in place, bump `version` in the frontmatter, and give the reason in the commit message
+- **decisions.md**: one file starting with `# Decisions`, newest on top, one `## D-{NNN}: {title}` block per decision in the format of the plugin's `templates/decision.md` (Date / Context / Options / AI Recommendation / Decision / Reason / Refs). The Decision and Reason are the user's, taken from the conversation and written by the AI. Reference a decision from a Spec with an anchor such as `decisions.md#d-001`

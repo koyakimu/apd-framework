@@ -79,10 +79,10 @@ Add `--model` to try a different model. Add `--case <glob>` to run the cases who
 | Path | Contents |
 |------|----------|
 | `.claude-plugin/plugin.json` | Plugin manifest |
-| `skills/` | Slash commands (`init`, `design`, `spec`, `plan`, `go`, `status`, `migrate`) |
+| `skills/` | Slash commands (`init`, `design`, `spec`, `plan`, `go`, `status`, `migrate`) and the reference files they load when needed |
 | `hooks/` | SessionStart hook (injects the design classification into context; `cat` only) |
 | `evals/` | Evaluation scenarios for `claude plugin eval` |
-| `rules/apd/` | Framework rules (copied into the project by `/apd:init`) |
+| `rules/apd/` | Framework rules (copied into the project by `/apd:init`; loaded every session, so kept to what applies to every change) |
 | `templates/` | Document templates |
 | `scripts/` | Maintenance scripts (version bump, migration check, eval fixture sync) |
 | `docs/` | Background notes for maintainers and the icon source; not loaded by the plugin |

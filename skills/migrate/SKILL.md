@@ -121,6 +121,8 @@ done
 # If there are no local customizations, overwrite with the latest version
 mkdir -p .claude/rules/apd
 cp "${CLAUDE_PLUGIN_ROOT}/rules/apd/"*.md .claude/rules/apd/
+# Removed from the rules in 3.11.0 (its content moved into the apd:spec skill)
+rm -f .claude/rules/apd/05-deliverable-preview.md
 ```
 
 ### 5. Verify

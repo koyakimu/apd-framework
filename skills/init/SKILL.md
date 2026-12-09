@@ -21,7 +21,7 @@ Check the following:
 
 - Whether `.claude/rules/apd/` already exists
 - Whether `docs/apd/` already exists
-- Which issue tracker the project uses as its backlog, following `rules/apd/03-documents.md` › Backlog (CLAUDE.md → what the user says → GitHub issues if `origin` is on GitHub and `gh` is installed → none). Do not read credentials or check sign-in status to decide
+- Which issue tracker the project uses as its backlog, in this order (CLAUDE.md → what the user says → GitHub issues if `origin` is on GitHub and `gh` is installed → none). Do not read credentials or check sign-in status to decide
 
 If APD is already initialized, ask the user "Update the rule files to the latest version?"
 
@@ -32,6 +32,8 @@ Copy the rule files bundled with the plugin into the project:
 ```bash
 mkdir -p .claude/rules/apd
 cp "${CLAUDE_PLUGIN_ROOT}/rules/apd/"*.md .claude/rules/apd/
+# Removed from the rules in 3.11.0 (its content moved into the apd:spec skill)
+rm -f .claude/rules/apd/05-deliverable-preview.md
 ```
 
 ### 3. Create the document directory

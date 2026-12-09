@@ -79,10 +79,10 @@ claude plugin eval . --scaffold --allow-tools Write Edit --threshold 0.8 --max-c
 | パス | 内容 |
 |------|------|
 | `.claude-plugin/plugin.json` | プラグインマニフェスト |
-| `skills/` | スラッシュコマンド（`init`, `design`, `spec`, `plan`, `go`, `status`, `migrate`） |
+| `skills/` | スラッシュコマンド（`init`, `design`, `spec`, `plan`, `go`, `status`, `migrate`）と、必要なときに読み込む参照ファイル |
 | `hooks/` | SessionStart フック（設計の区分を context に注入する。`cat` のみ） |
 | `evals/` | `claude plugin eval` の評価シナリオ |
-| `rules/apd/` | フレームワーク方針（`/apd:init` でプロジェクトにコピー） |
+| `rules/apd/` | フレームワーク方針（`/apd:init` でプロジェクトにコピー。毎セッション読み込まれるので、すべての変更に当てはまる内容だけを置く） |
 | `templates/` | ドキュメントテンプレート |
 | `scripts/` | 保守用スクリプト（バージョン更新・移行チェック・評価 fixture の同期） |
 | `docs/` | 保守者向けの経緯資料とアイコンの元データ（プラグインからは読み込まない） |
