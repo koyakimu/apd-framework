@@ -20,6 +20,12 @@ jobs:
           jq empty .claude-plugin/marketplace.json
           jq empty hooks/hooks.json
 
+      # Checks the manifest schema, paths, hooks and skill frontmatter; --strict also fails on warnings
+      - name: Validate the plugin with Claude Code
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate --strict .
+
       - name: Check version consistency (plugin.json / marketplace.json / CHANGELOG)
         run: |
           PLUGIN_VER=$(jq -r '.version' .claude-plugin/plugin.json)

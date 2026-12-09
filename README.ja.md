@@ -72,7 +72,7 @@ Build      ← AI 自律完走（途中で止まらない）
 claude plugin eval . --scaffold --allow-tools Write Edit --threshold 0.8 --max-cost-usd 10
 ```
 
-モデルを変えて試すときは `--model` を付ける。一部のケースだけ回すときは `--case <glob>` を付ける（名前が一致するケースが走る。例: `--case typo`、`--case '*-plan'`）。fixture を変えたら `evals/_fixture/fixture.sh` を直して `scripts/sync-eval-fixtures.sh` で各ケースにコピーする。
+モデルを変えて試すときは `--model` を付ける。実行間でスコアを比べるときは `--model` と `--judge-model` の両方を固定する。HTML のレポートは既定で claude.ai の非公開 artifact として公開されるので、手元に留めるなら `--no-publish` を付ける。一部のケースだけ回すときは `--case <glob>` を付ける（名前が一致するケースが走る。例: `--case typo`、`--case '*-plan'`）。fixture を変えたら `evals/_fixture/fixture.sh` を直して `scripts/sync-eval-fixtures.sh` で各ケースにコピーする。
 
 ## プラグイン構成
 

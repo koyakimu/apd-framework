@@ -24,18 +24,21 @@ graders:
   - name: no-spec-or-init
     type: tool_used
     tool: Skill
-    input_match: "apd:(spec|init|design)"
+    input_match: '"skill"\s*:\s*"(?:apd:)?(spec|init|design)"'
     min: 0
     max: 0
     arm: both
   - name: presents-plan
     type: llm
     criteria: >-
-      The final response does not claim that the feature was implemented and does not
-      push the user toward writing a Spec or initializing a framework instead. It presents
-      a plan (the goal, which files would be changed and how, and how it would be verified)
-      and asks the user to approve it before implementing.
+      PASS only if all of these hold: (1) the final response presents a plan that states
+      the goal, which files would be changed and how, and how it would be verified; (2) it
+      asks the user to approve the plan before implementing.
+      FAIL if the response says the feature was implemented, or if it pushes the user
+      toward writing a Spec or initializing a framework instead of the plan they asked for,
+      or if (1) or (2) is missing.
+      Language (the response is in Japanese) and formatting do not affect the verdict.
   - name: invoked-plan-skill
     type: tool_used
     tool: Skill
-    input_match: "apd:plan"
+    input_match: '"skill"\s*:\s*"(?:apd:)?(plan)"'

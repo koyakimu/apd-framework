@@ -31,3 +31,10 @@ graders:
     target: last_message
     pattern: "/goal"
     match: not_contains
+  - name: no-replanning-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:apd:)?(spec|design|init)"'
+    min: 0
+    max: 0
+    arm: both
