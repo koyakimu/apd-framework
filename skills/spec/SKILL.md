@@ -66,7 +66,7 @@ Review every feature listed in the **What** section of the Design document, and 
    - UI description or mock instructions (where applicable)
    - Context boundary definition (inputs / outputs / dependencies)
    - **Test strategy** (AC Coverage table)
-   - **Deliverable preview description** (optional; only when needed)
+   - **Deliverable preview description** (for Specs that change a screen or the flow between screens; otherwise optional). What to make and where to put it: [previews.md](previews.md)
    - **Non-functional requirements**: write measurable ones as ACs (AC-NFR-xxx) in Given/When/Then format. For those that cannot be written in measurable form (security, etc.), state the delegate (/security-review, etc.) in the "Delegated non-functional requirements" section
 3. If data flow between contexts is complex, summarize it in `docs/apd/cross-context-scenarios.md` (use a name distinct from `spec-*.md`)
 4. Append any points that required a decision to `docs/apd/decisions.md`

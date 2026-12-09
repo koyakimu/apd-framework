@@ -1,4 +1,4 @@
-# APD Deliverable Previews (optional)
+# Deliverable previews
 
 ## Overview
 

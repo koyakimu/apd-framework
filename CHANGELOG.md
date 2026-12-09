@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.11.0] - 2026-12-10
+
+### Changed — Less text loaded in every session: phase-only content moved from the rules into the skills (#58)
+
+The rules that `/apd:init` copies into a project load in every session. Content that matters only while writing a Spec or running a Build now lives in the skills, which load when that work starts. Rules: 258 → 203 lines, 8 → 7 files. No convention was dropped.
+
+- **`rules/apd/05-deliverable-preview.md` is now `skills/spec/previews.md`**, read by `apd:spec` and `apd:go` when a preview is involved. `/apd:init` and `/apd:migrate` delete the old rule file from the project, and `scripts/verify-migration.sh` fails while it is still there
+- **`rules/apd/01-phases.md`**: the permission-mode details and the catalogue of parallel features (agent teams, dynamic workflows, `/batch`, with their version-dependent limits) moved to `skills/go/running.md`; the `/goal` evaluator notes, which repeated `skills/go/goal.md`, are removed. The rule keeps the phases, when Build is complete, and "Build does not stop midway"
+- **`rules/apd/03-documents.md`**: the Spec format, "Updating a Spec" and the decisions.md format, which repeated `apd:spec` and the templates, are two bullets
+- **`rules/apd/02-cycle-flow.md`**: the table keeps the flow per classification; the trigger lists, which repeated the SessionStart text word for word, are gone
+- **Skills no longer point at `rules/apd/…` by a path that does not exist in a user's project** (`design`, `spec`, `go`, `plan`, `init`): they name the rule, or state the backlog order inline, so they also work before `/apd:init`
+
+To update an initialized project, run `/apd:init` again (it offers to update the rule files).
+
 ## [3.10.0] - 2026-12-10
 
 ### Changed — Approval no longer depends on reading the Spec files (#63)

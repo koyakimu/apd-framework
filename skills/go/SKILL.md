@@ -28,7 +28,7 @@ Use the argument if given. Otherwise, present candidates from `docs/apd/spec-*.m
 
 ## 2. Read the Spec
 
-Read the whole Spec and `docs/apd/design.md`, and pick out: AC IDs and Given/When/Then, the test types in AC Coverage, whether there are Deliverable Previews, `decision_refs`, and delegated non-functional requirements (`/security-review` etc.). Decide how to run tests by looking at the project.
+Read the whole Spec and `docs/apd/design.md`, and pick out: AC IDs and Given/When/Then, the test types in AC Coverage, whether there are Deliverable Previews (`${CLAUDE_PLUGIN_ROOT}/skills/spec/previews.md`), `decision_refs`, and delegated non-functional requirements (`/security-review` etc.). Decide how to run tests by looking at the project.
 
 If you find any of the following, report it as a warning before Build and wait for the user's decision:
 
@@ -65,4 +65,4 @@ Quote the Spec's wording, and write it so it can be judged from evidence put in 
 
 ## 4. Build
 
-Build in this session by default. Delegate to subagents only when the Build splits into parts that are independent and large enough to pay for the hand-off; delegating a task does not improve the answer by itself. Subagents that modify files run with `isolation: "worktree"`. An isolated worktree starts from the repository's default branch, not from the Build branch, unless the `worktree.baseRef` setting is `"head"`, so merge each subagent's result into the Build branch before the Spec check.
+Build in this session by default. Delegate to subagents only when the Build splits into parts that are independent and large enough to pay for the hand-off; delegating a task does not improve the answer by itself. Subagents that modify files run with `isolation: "worktree"`. An isolated worktree starts from the repository's default branch, not from the Build branch, unless the `worktree.baseRef` setting is `"head"`, so merge each subagent's result into the Build branch before the Spec check. Permission modes, and the other ways to run work in parallel (agent teams, dynamic workflows, `/batch`): [running.md](running.md).

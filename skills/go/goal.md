@@ -10,7 +10,7 @@ Use only when the user wants a long unattended run. `/goal` is a Claude Code fea
    - Even in auto mode, it stops on repeated classifier blocks (3 in a row or 20 in total), on `permissions.ask`, and when auto mode's safety check cannot run and it asks instead. For a run nobody watches, the user-level setting `permissions.denyInsteadOfPrompting` turns those prompts into denials so the turn continues; that is the user's choice to make, not something to set for them
    - Keep a copy of the condition text. The goal is cleared, with a line starting `Goal cleared after an unrecoverable error`, when Claude Code manages its own credentials and authentication fails, when credits run out, on a context overflow that cannot be resolved, when the model is unavailable, or when the disk is too full to renew the login; fix the cause and paste it again. After other failures the goal stays: Claude Code retries up to three times or shows `Goal paused` with the cause (rate limit, usage limit), and resumes on the next message
 3. Keep the AC checklist in the draft PR body and tick each AC as it passes, committing as you go, so that progress survives outside the conversation
-4. If parallelization is needed, also mention agent teams, dynamic workflows, and `/batch` as options besides subagents
+4. If parallelization is needed, also mention agent teams, dynamic workflows, and `/batch` as options besides subagents ([running.md](running.md))
 
 ## How the evaluator judges
 

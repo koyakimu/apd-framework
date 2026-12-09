@@ -4,13 +4,15 @@
 
 Treat every change uniformly as a "cycle". When you receive a request to build or change something, decide the classification before writing code and declare it in one line. If the user specifies a classification, follow it.
 
-| Trigger | Classification | Flow |
-|---------|------|--------|
-| New product / major change of direction | Design | Intent (Design) → Spec → approval → Build → post-completion hands-on check |
-| New feature | Spec | Spec (references existing Design, new spec file) → approval → Build → post-completion hands-on check |
-| Spec change / bug caused by the Spec | Spec | Edit the existing Spec (bump version) → approval → Build → post-completion hands-on check |
-| Changes that do not change behavior, or are not big enough for a Spec (refactoring, internal technical changes, dev foundation / infra / configuration, scripts, multi-file fixes) | Plan | Present the Plan in the conversation → approval → Build (append technical decisions to `decisions.md`) → post-completion hands-on check |
-| Typos, config value changes, few-line fixes, bug fixes where the cause and the fix are unambiguous | No design | Build |
+| Classification | Flow |
+|------|--------|
+| Design (new product, major change of direction) | Intent (Design) → Spec → approval → Build → post-completion hands-on check |
+| Spec, new feature | New spec file referencing the existing Design → approval → Build → post-completion hands-on check |
+| Spec, change or bug caused by the Spec | Edit the existing Spec (bump version) → approval → Build → post-completion hands-on check |
+| Plan (behavior does not change, or too small for a Spec) | Present the Plan in the conversation → approval → Build (append technical decisions to `decisions.md`) → post-completion hands-on check |
+| No design (typo, config value, few-line fix, bug fix with one obvious cause and fix) | Build |
+
+Which requests fall under which classification is in the text APD adds at the start of each session.
 
 For Design / Spec / Plan, do not write code until approval is given. After approval, Build does not stop midway. Requests that build nothing, such as chat, investigation or answering questions, are not cycles.
 
