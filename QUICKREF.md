@@ -22,7 +22,7 @@
    └→ Plan: /apd:plan presents the design in the conversation → approval → go to ③ Build
    └→ Spec: /apd:spec [full|add|bugfix] generates a Spec draft
    └→ In full mode, scoping → out-of-scope items go to the backlog
-   └→ Review only the parts flagged for review → feedback → agreement
+   └→ Decide from the one-screen approval summary (what you will be able to do, what is left out, decisions needed) → feedback → agreement
 
 ③ Build
    └→ Approve with something like "go ahead and implement this" → the AI starts implementing on the spot (does not stop midway; no command needed)
@@ -57,9 +57,9 @@ The AI normally offers the next step on its own at milestones (`.claude/rules/ap
 
 ### Intent / Spec: decide the intent
 - Create the Design document through dialogue
-- Review the parts of the Spec draft flagged for review
+- Read the approval summary in the conversation; you do not need to open the Spec files
 - Decide scope
-- Fill in decisions in Decision Records
+- Answer the decisions listed in the summary ("go with the recommendations" is an answer); the AI records them in `decisions.md`
 
 ### Hands-on check: accept
 - Follow "How to try it" in the PR body and try it on a real device

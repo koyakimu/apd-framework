@@ -19,7 +19,7 @@ Create the product's Design document (the north star) through a few rounds of di
 - Do not write code until the Design is approved
 - Once approved, proceed straight to the Spec following the `apd:spec` steps. Do not ask the user to type a command
 - Do not include the tech stack or implementation approach in the Design. If the user brings them up, tell them "I'll handle that as technology selection in the Spec"
-- Converse and write documents in the user's language; keep the templates' section names, IDs and frontmatter keys as they are (`rules/apd/00-principles.md` › Language)
+- Converse and write documents in the user's language; keep the templates' section names, IDs and frontmatter keys as they are (APD's Language rule)
 
 ## How to run the dialogue
 
@@ -52,14 +52,14 @@ Revise based on the user's feedback. Converge within a few rounds.
 
 ## Recording ToDos
 
-If the dialogue produces "ideas outside this Design's scope that should be considered in the future", record them. If the project has an issue tracker (`rules/apd/03-documents.md` › Backlog), file them there (e.g. `gh issue create`). If it does not, append them to `docs/apd/todo.md`. Do not include them in the Design document itself.
+If the dialogue produces "ideas outside this Design's scope that should be considered in the future", record them. If the project has an issue tracker (the one CLAUDE.md or the user names; otherwise GitHub issues when `origin` is on GitHub and `gh` is installed), file them there (e.g. `gh issue create`). If it does not, append them to `docs/apd/todo.md`. Do not include them in the Design document itself.
 
 ## Constraints
 
-- **Follow the template's section structure (Who / Why / What / What Not / FAQ / Success Criteria) strictly in the draft, and do not add your own sections (e.g. hosting setup, technical architecture)**
-- **What Not must have at least 5 items**
-- **FAQ must have at least 10 questions**
-- **Success Criteria must include measurable metrics**
+- Use the template's sections (Who / Why / What / What Not / FAQ / Success Criteria) and add none of your own, such as hosting setup or technical architecture: `apd:spec` reads the Design by these section names, and technology belongs to the Spec
+- What Not is what keeps a Build from growing. List every boundary a reader could plausibly assume is included; a product of ordinary size has five or more, but do not pad a small one to reach a number
+- The FAQ answers what a stakeholder, a user and an engineer would each ask before agreeing to build this. Ten or so questions is typical; leave out questions nobody would ask
+- Success Criteria include at least one metric that can be measured, so that "did it work" has an answer later
 
 ## Output
 
@@ -67,13 +67,17 @@ Write the Design document to `docs/apd/design.md` in Markdown (with YAML frontma
 
 ## Review
 
-When the Design document is complete, present the following checklist:
+Check the draft yourself against the Constraints above and fix what falls short. Then ask for approval with a summary the user can decide from without opening the file:
 
-- [ ] Who: Is the target user clearly defined?
-- [ ] Why: Are the reason to build it and the timing convincing?
-- [ ] What: Is the user value described without technical terms?
-- [ ] What Not: Is out-of-scope sufficiently explicit (at least 5 items)?
-- [ ] FAQ: Are the main questions covered (at least 10)?
-- [ ] Success Criteria: Are there measurable metrics?
+```
+## What you are approving
+**For**: {who it is for and the problem, 1–2 lines}
+**It will**: {the What, 3–7 lines}
+**It will not**: {the What Not items most likely to surprise}
+**Success means**: {the measurable criteria}
+
+## Filled in by inference — say if any is wrong
+1. {section}: {what was inferred}
+```
 
 If the user asks for revisions, continue the dialogue.

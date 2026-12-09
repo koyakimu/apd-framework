@@ -62,4 +62,4 @@ For bug fixes and spec changes, **edit the existing Spec directly**:
 
 ## decisions.md format
 
-Append technical choices and design decisions to the single `docs/apd/decisions.md` (starting with a `# Decisions` heading), newest on top, in the format of the APD plugin's `templates/decision.md`: `## D-{NNN}: {title}` with Date / Context / Options (proposed by the AI) / AI Recommendation / Decision and Reason (filled in by the user) / Refs. To reference a decision from a Spec, use an anchor such as `decisions.md#d-001`.
+Append technical choices and design decisions to the single `docs/apd/decisions.md` (starting with a `# Decisions` heading), newest on top, in the format of the APD plugin's `templates/decision.md`: `## D-{NNN}: {title}` with Date / Context / Options (proposed by the AI) / AI Recommendation / Decision and Reason (the user's choice, taken from the conversation and written by the AI) / Refs. To reference a decision from a Spec, use an anchor such as `decisions.md#d-001`.

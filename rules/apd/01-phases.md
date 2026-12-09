@@ -26,7 +26,7 @@ Post-completion hands-on check ── human
 
 ## Where the human is involved
 - **Intent**: decide the intent
-- **Spec / Plan**: review and approve the design
+- **Spec / Plan**: approve the design from a one-screen summary in the conversation (what will change, what is left out, the decisions needed); the human is not expected to open the Spec files
 - **Post-completion hands-on check**: confirm the working deliverable matches the intent
 
 ## Build convergence

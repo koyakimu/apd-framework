@@ -16,16 +16,16 @@ argument-hint: "[full|add|bugfix] [issue#?]"
 
 # APD Spec — Generate and update specifications
 
-The AI drafts the Spec; the human reviews only the summary and the items flagged for confirmation.
+The AI drafts the Spec; the human decides from a one-screen approval summary and does not need to open the Spec files.
 
 ## Always
 
 - Do not write code until the Spec is approved
 - Once approval is given (e.g. "go ahead and implement this"), enter Build right away following the `apd:go` procedure. Do not ask the user to type a command. Output a condition for `/goal` only when the user wants a long unattended run
-- Do not mark the Spec review complete until every decision in `decisions.md` has the user's Decision and Reason filled in
+- Every decision in `decisions.md` needs the user's choice before Build. Take it from the conversation and write it into the file yourself
 - Do not put anything listed in the Design's What Not into the Spec
 - Edit existing Specs directly and bump `version`. Do not pile up diffs in separate files
-- Converse and write documents in the user's language; keep the templates' section names, IDs and frontmatter keys as they are (`rules/apd/00-principles.md` › Language)
+- Converse and write documents in the user's language; keep the templates' section names, IDs and frontmatter keys as they are (APD's Language rule)
 
 ## Preparation
 
@@ -51,7 +51,7 @@ Review every feature listed in the **What** section of the Design document, and 
 
 1. List all features and propose classifying them as **in scope this time** and **out of scope (implemented in a later cycle)**
 2. Ask for the user's decision and finalize the scope
-3. **Record out-of-scope features in the backlog**. If the project has an issue tracker (`rules/apd/03-documents.md` › Backlog), file them there with the `apd:scope-out` label (e.g. `gh issue create`). Otherwise, append them to `docs/apd/todo.md`
+3. **Record out-of-scope features in the backlog**. If the project has an issue tracker (the one CLAUDE.md or the user names; otherwise GitHub issues when `origin` is on GitHub and `gh` is installed), file them there with the `apd:scope-out` label (e.g. `gh issue create`). Otherwise, append them to `docs/apd/todo.md`
 4. Generate Specs only for the features in the finalized scope
 
 ### Generation rules
@@ -74,9 +74,8 @@ Review every feature listed in the **What** section of the Design document, and 
 ### Output
 
 1. **Spec files** — `docs/apd/spec-{slug}.md`. `{slug}` is the issue number if there is one, otherwise a short slug
-2. **Review checklist** (see below)
-3. **Confirmation request list** (see below)
-4. **Appended decisions** — `docs/apd/decisions.md` (if any decisions arose)
+2. **Approval summary** (see below)
+3. **Appended decisions** — `docs/apd/decisions.md` (if any decisions arose)
 
 ---
 
@@ -120,7 +119,7 @@ First determine the cause:
 
 ## Technology selection (decisions.md)
 
-In parallel with Spec generation, append the major technology choices to `docs/apd/decisions.md` and ask for the user's decision.
+In parallel with Spec generation, append the major technology choices to `docs/apd/decisions.md` and get the user's decision through the approval summary.
 
 ### Identifying technology choices that need a decision
 
@@ -145,16 +144,16 @@ Append new decisions to `docs/apd/decisions.md` (newest on top):
   - A: {Option A (proposed by AI)}
   - B: {Option B (proposed by AI)}
 - **AI Recommendation**: {Option the AI recommends}: {Summary of the reason}
-- **Decision**: {What was chosen — filled in by the user}
-- **Reason**: {Why — filled in by the user}
+- **Decision**: {What the user chose — written by the AI from the user's answer}
+- **Reason**: {Why — the user's reason, or the accepted recommendation's}
 - **Refs**: {Related spec / issue}
 ```
 
 The canonical format is `${CLAUDE_PLUGIN_ROOT}/templates/decision.md`.
 
-### Presenting to the user and approval
+### Getting the user's decision
 
-Present all decision drafts and ask the user to fill in `Decision` and `Reason` for each item.
+Present the decisions inside the approval summary (below), each with its options and your recommendation. Do not ask the user to edit `decisions.md`: take their answer from the conversation ("go with the recommendations", "B for the database") and write the Decision and Reason into the file yourself. If the user gives no reason, record the reason as the one in your recommendation that they accepted.
 
 ### When already settled in CLAUDE.md
 
@@ -162,38 +161,37 @@ If CLAUDE.md explicitly specifies the tech stack, you may skip appending decisio
 
 ---
 
-## Common output: Review checklist
+## Common output: Approval summary
 
-Summarize the status of the following as a table:
-
-| Check item | Status | Notes |
-|---|---|---|
-| Every feature has a Spec | ✅/⚠️/❌ | |
-| Each Spec has a user story | ✅/⚠️/❌ | |
-| Each Spec has acceptance criteria | ✅/⚠️/❌ | |
-| Each Spec has a UI description (where applicable) | ✅/⚠️/❌ | |
-| Context boundaries are defined | ✅/⚠️/❌ | |
-| Each Spec has a test strategy (AC Coverage) | ✅/⚠️/❌ | |
-| Decisions are recorded in decisions.md (when decisions arose) | ✅/⚠️/❌ | |
-| Every technology choice has the user's decision filled in | ✅/⚠️/❌ | |
-
-## Common output: Confirmation request list
-
-Make explicit the parts filled in by inference and the parts you are unsure of:
+The user decides from this summary, not from the Spec files: assume they will not open the files. Keep it to what fits on one screen, in plain language, and put it in the conversation when you ask for approval.
 
 ```
-## Items needing confirmation
-1. [spec_id] [location]: [what was inferred] ← please confirm
-2. ...
+## What you are approving
+**You will be able to**: {3–7 lines: what changes for the user of the product, in their terms. No file names, no AC IDs}
+**Not included**: {what this cycle leaves out, including anything the user might assume is in}
+**How you will check it**: {the headings of "How to try it": what they will be asked to try after Build}
+
+## Decisions needed from you
+1. {decision}: A {…} / B {…} — recommended: {A, because …}
+   {hard-to-undo ones first: data structures, external interfaces, anything that costs money}
+
+## Filled in by inference — say if any is wrong
+1. [{spec_id}] {what was inferred}
+
+Specs: {paths}  Preview: {path, if one was made}
 ```
 
-## Review
+- Leave a section out when it is empty. If there is nothing to decide and nothing inferred, say so in one line
+- When a Spec changes what a screen looks like or how screens connect, make a deliverable preview (a static HTML mock, or a Mermaid diagram for a flow) before asking for approval and link it here: a picture is read where a long Spec is not. For other Specs a preview stays optional
 
-When the Spec is complete, present the following checklist:
+## Before presenting (your own check, not shown to the user)
 
-- [ ] Is every item in the review checklist ✅?
-- [ ] Have you given a decision on each item in the confirmation request list?
-- [ ] Have you filled in Decision and Reason for each decision in decisions.md?
-- [ ] Has anything listed in What Not slipped into the Spec?
+Check these yourself and fix what fails. Raise an item with the user only when you cannot fix it, as a line under "Decisions needed from you":
 
-If corrections are requested, update the draft and present it again.
+- Every in-scope feature has a Spec with a user story, acceptance criteria, context boundary and test strategy (AC Coverage), and a UI description where it applies
+- Nothing listed in the Design's What Not has slipped into a Spec
+- Every decision that arose is in `decisions.md`
+
+## Approval
+
+Approval is the user's reply to the summary. Record their decisions in `decisions.md`, apply any corrections to the Specs, and show the summary again only for the parts that changed. Every decision needs the user's choice before Build starts; "go with the recommendations" is a choice.

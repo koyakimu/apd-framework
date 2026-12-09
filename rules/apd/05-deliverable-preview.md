@@ -2,9 +2,9 @@
 
 ## Overview
 
-A way to visualize "what it will do" before implementation and catch misalignment in direction early. It is **optional**; use it only when needed.
+A way to visualize "what it will do" before implementation and catch misalignment in direction early. A Spec that changes what a screen looks like or how screens connect gets a preview before approval, linked from the approval summary; for other Specs it is **optional**.
 
-- **Spec phase**: agree on the direction of the finished picture in text
+- **Spec phase**: agree on the direction of the finished picture, in text and, for screen changes, with a mock or diagram
 - **Build phase**: if needed, generate diagrams / mocks before starting implementation
 
 Create previews only in cases where "showing it first prevents rework", such as a complex UI, a need to align understanding with stakeholders, or an intricate architecture. Simple changes do not need them.

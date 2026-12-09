@@ -1,6 +1,6 @@
 <!-- Section template for decisions.md -->
 <!-- One decision's block to append to docs/apd/decisions.md -->
-<!-- The AI generates the options; the human fills in the chosen result and the reason -->
+<!-- The AI generates the options and records what the user chose, and why, from the conversation -->
 <!-- Newer decisions go on top -->
 
 ## D-{NNN}: {decision title}
