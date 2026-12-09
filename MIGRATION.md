@@ -6,8 +6,8 @@ Key points of the current model:
 - Each document is a single living document (do not stack diffs in separate files; git is the source of truth)
 - 3 kinds of files: `design.md` / `decisions.md` / `spec-{feature}.md`
 - Patch files abolished → folded into the parent Spec. Decisions consolidated into a single `decisions.md`. Previews are optional
-- Where the human checks is GitHub (PR + issue)
-- Terminology, commands and hooks are 3.x: **hands-on check after completion** / `/apd:go` / the plugin has no Stop or SessionStart hooks
+- Where the human checks is the PRs and the project's issue tracker (e.g. GitHub issues)
+- Terminology, commands and hooks are 3.x: **hands-on check after completion** / `/apd:go` / the plugin has no Stop hook (since 3.6.0 it has a SessionStart hook that only injects the design classification)
 - **CLAUDE.md holds only project-specific content**. The canonical source of generic APD rules is consolidated in `.claude/rules/apd/` (auto-loaded)
 - Build runs in auto mode (made a convention in 3.5.0). From 3.6.0 the default is to implement on the spot once approved, and `/goal` became an optional means for long unattended runs
 - 3.6.0 added the Plan classification (`/apd:plan`) and a SessionStart hook that injects the design classification. Run `/apd:migrate` to bring `.claude/rules/apd/` up to date
@@ -33,7 +33,7 @@ Reasons:
 | Spec changes | Stack Amendment / Patch in separate files | **Edit the existing Spec directly** (bump `version`). History is in git |
 | Decision | `decisions/D-{NNN}.md` (0.x) / `decision-{NNN}.md` (1.0.x) | `docs/apd/decisions.md` (single append-only log) |
 | Preview | Required in principle | **Optional**. Only if created: `docs/apd/preview-{feature}/` |
-| Cycle | `docs/apd/cycles/C-{NNN}.md` | **Abolished** (replaced by GitHub issues) |
+| Cycle | `docs/apd/cycles/C-{NNN}.md` | **Abolished** (replaced by issues in the project's tracker) |
 | Build skill | `/apd:build` / `/apd:start` | `/apd:go <spec>` (default is Build on the spot; `/goal` is optional) |
 | Starting a cycle | `/apd:cycle` | Conversation + `gh issue create` |
 | Progress check | `/apd:progress` | `/apd:status` + `gh issue list` + `ls docs/apd/` |
@@ -42,7 +42,7 @@ Reasons:
 | Next-command guidance | State-suggestion hook (3.1) | Always-loaded rule `07-next-step.md` + `/apd:status` |
 | Handoff | Cycle definition file | "## How to try it" section of the PR body |
 | Backlog | `docs/apd/todo.md` | The project's issue tracker (e.g. GitHub issues) / `todo.md` (if there is none) |
-| Where the human checks | Scan docs/apd/ | **GitHub (PR + issue)**. docs/apd/ is the AI's workspace |
+| Where the human checks | Scan docs/apd/ | **PRs and issues** (e.g. on GitHub). docs/apd/ is the AI's workspace |
 | Terminology | "Amendment" / "Acceptance" / "Human Checkpoint" | (abolished) / **hands-on check after completion** |
 | CLAUDE.md | Generic APD rules copied verbatim, promotional line | **Project-specific only**. Generic rules live in `.claude/rules/apd/` |
 
@@ -98,7 +98,7 @@ Checks:
 - No old frontmatter fields (`amendment_id:`, `patch_id:`, `cycle_ref:`) remain
 - No references to old subdirectory paths in `docs/apd/` or CLAUDE.md
 - **APD cruft in CLAUDE.md**: no promotional line (`APD … フレームワーク x.y.z … で開発` — "developed with APD framework x.y.z"), no references to the removed 「Spec チェック Stop フック」 ("Spec check Stop hook"), no old 「エスカレーションポリシー」 ("escalation policy") two-list, no old commands/agents (`/apd:build|start|cycle|progress`, `apd:peer-review|checkpoint`)
-- **Freshness of `.claude/rules/apd/`**: it exists, has no outdated wording such as `Stop フック` ("Stop hook"), and (when `CLAUDE_PLUGIN_ROOT` is set) matches the rules of the installed plugin
+- **Freshness of `.claude/rules/apd/`**: it exists, has no outdated wording such as `Stop フック` ("Stop hook"), and matches the rules of the plugin the script belongs to
 
 Shows PASS / FAIL, and exits 1 if anything FAILs.
 
@@ -119,7 +119,7 @@ Work through the items reported as "manual review" in the `/apd:migrate` report,
 
 ```bash
 ls docs/apd/
-# Expected: design.md, decisions.md, spec-*.md, preview-*/ (optional), todo.md (if not using gh)
+# Expected: design.md, decisions.md, spec-*.md, preview-*/ (optional), todo.md (if the project has no issue tracker)
 ```
 
 Run a cycle through the new flow:
@@ -128,7 +128,7 @@ Run a cycle through the new flow:
 # In Claude Code (to check it works; does not need to be a real cycle)
 /apd:status   # Does it show where you are and the next step?
 /apd:spec     # Can existing Specs be read in the new format?
-/apd:go spec-{slug}.md  # Is a /goal condition assembled?
+# /apd:go starts a real Build, so leave it for the first real cycle
 ```
 
 ### 8. Commit
@@ -173,7 +173,7 @@ Look at the output of `scripts/verify-migration.sh` and identify the FAIL items.
 
 - **`docs/apd/specs/` still exists**: unrecognized files (random.md etc.) remain. Check their contents and place them under a new name, or delete them
 - **Patch files remain**: folding into the parent Spec was missed. Rerun `/apd:migrate`, or merge the content into the Spec manually and then delete the patch file
-- **`amendment_id:` / `patch_id:` frontmatter remains**: the AI missed a conversion. Fix it manually with Edit, or rerun `/apd:migrate`
+- **`amendment_id:` / `patch_id:` frontmatter remains**: an Amendment / Patch file was not folded. Fold its content into the parent Spec and delete the file, or rerun `/apd:migrate`
 - **Old path references remain in the body**: open the file, check it, and replace or leave it based on context
 
 ### Recovering a specific file from the backup

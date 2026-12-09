@@ -16,7 +16,7 @@ Determine and report the current position in the APD flow and the next step, fro
 ### 1. Gather the state
 
 - Whether `docs/apd/design.md` exists
-- Whether `docs/apd/spec-*.md` exist, and the list (if any, look at each Spec's `status` / `version`)
+- Whether `docs/apd/spec-*.md` exist, and the list (if any, look at each Spec's `version` / `issue_ref`)
 - Open PRs / issues (where available, e.g. `gh pr list` / `gh issue list`, or the project's tracker)
 - The content of the recent conversation (whether this is new development with APD, or other work such as maintenance or investigation)
 

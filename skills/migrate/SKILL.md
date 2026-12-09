@@ -25,7 +25,7 @@ Bring an existing APD project's `docs/apd/`, CLAUDE.md, and `.claude/rules/apd/`
 - Terms, commands, and hooks are unified to the current (3.x) ones: **post-completion hands-on check** / `/apd:go` / the plugin has no Stop hook (since 3.6.0 it has a SessionStart hook, used only to inject the design classification)
 - **CLAUDE.md holds "only project-specific things"**. The single source of truth for generic APD rules is `.claude/rules/apd/` (auto-loaded)
 
-Verify with `scripts/verify-migration.sh` (bundled with the plugin).
+Verify with `${CLAUDE_PLUGIN_ROOT}/scripts/verify-migration.sh` (bundled with the plugin).
 
 ## Always (safety principles)
 
@@ -58,7 +58,7 @@ Look at the project's current state and apply whichever apply (more than one is 
 - **Remove APD-originated injections, duplication, and stale content from CLAUDE.md** (keep project-specific content)
 - **Update `.claude/rules/apd/` to the latest version**
 - **Explicitly list as manual review items** anything that cannot be converted mechanically
-- After completion, run `scripts/verify-migration.sh` to verify
+- After completion, run `${CLAUDE_PLUGIN_ROOT}/scripts/verify-migration.sh` to verify
 
 ## Procedure
 

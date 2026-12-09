@@ -1,8 +1,8 @@
-<!-- ToDo template: cross-cycle backlog -->
-
 ---
 project_name: "{project name}"
 ---
+
+<!-- ToDo template: cross-cycle backlog -->
 
 # ToDo
 

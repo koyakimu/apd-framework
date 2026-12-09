@@ -12,7 +12,7 @@ Autopilot Development (APD) is a development framework in which AI agents develo
 
 Human intervention during the AI phase is zero. Including mocks, user stories and tests, the AI implements the feature exactly as the human intended, through to completion. Avoid implementation stopping because human intervention is needed.
 
-Once the design is approved, Build runs on the spot to completion, staying in auto mode. auto mode handles tool permissions, so there is zero intervention during implementation. For long unattended runs you may also use `/goal` (which handles turn continuation). Some situations still stop even in auto mode (consecutive classifier blocks, `permissions.ask`, the first read outside the working directory); treat those as situations where stopping is expected.
+Once the design is approved, Build runs on the spot to completion, staying in auto mode. auto mode handles tool permissions, so there is zero intervention during implementation. For long unattended runs you may also use `/goal` (which handles turn continuation). Some situations still stop even in auto mode (repeated classifier blocks, `permissions.ask`); treat those as situations where stopping is expected.
 
 ### Separate "human time" from "AI time"
 
@@ -35,8 +35,8 @@ APD provides only **the Design / Spec / Plan / Decision conventions and a minima
 | Long unattended Build | `/goal` (session-scoped; continues turns until the condition is met. It does not change the permission mode, so run in auto mode. Optional) |
 | Isolating side tasks | subagent (file isolation available with `isolation: "worktree"`) |
 | Multi-session coordination | agent teams (experimental, disabled by default; enable with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Teammates' permission prompts appear in the leader session) |
-| Large-scale parallelization | `/batch` (5–30 units; each subagent implements, tests and opens a PR in an isolated worktree. Requires a git repository. Stops once after decomposition to ask for approval of the plan) |
-| Scripted large-scale fan-out | dynamic workflows (audits, bulk migrations, cross-verification. Up to 1,000 agents per run, up to 16 running concurrently; a run accepts no user input, and only agent permission prompts can stop it) |
+| Large-scale parallelization | `/batch` (5–30 units; each subagent implements, tests and opens a PR or reports what happened, in an isolated worktree. Requires a git repository or a `WorktreeCreate` hook. Stops once after decomposition to ask for approval of the plan) |
+| Scripted large-scale fan-out | dynamic workflows (audits, bulk migrations, cross-verification. Up to 1,000 agents per run, 16 running concurrently by default; a run accepts no user input and pauses only for agent permission prompts or a usage-limit wait) |
 | In-session todo | Task tools (`TaskCreate` etc.). Not provided by default on Opus 4.8 / Sonnet 5 / Fable 5 / Mythos 5 and later; the model tracks multi-step work itself |
 | Accumulated knowledge | auto memory |
 | File change tracking / rewind | checkpointing |
@@ -84,7 +84,7 @@ Split the Design into implementable units and define acceptance criteria (AC) an
   - **full**: generate the first full Spec (including Design scoping)
   - **add**: Spec for an added feature (new spec file)
   - **bugfix**: edit the existing Spec directly and bump `version`
-- Structure of each Spec: User Story, Acceptance Criteria (Given/When/Then), UI description, Context Boundary, Test Strategy (AC Coverage), Deliverable Previews
+- Structure of each Spec: User Story, Acceptance Criteria (Given/When/Then; AC-NFR-xxx for measurable non-functional ones), UI description, Context Boundary, Test Strategy (AC Coverage), Deliverable Previews, Delegated Non-Functional Requirements, Notes
 
 ### Plan
 
@@ -143,13 +143,13 @@ docs/apd/
 - When a feature is removed, remove its Spec too (this is the only "deletion")
 - Add `docs/apd/preview-{feature}/` only when creating deliverable previews (optional)
 
-### Where the human checks = GitHub
+### Where the human checks = PRs and issues
 
 The specs in `docs/apd/` are **working material for the AI**, not a place humans scan routinely. What humans look at:
 
 | What you want to know | Where to look |
 |------------|---------|
-| In progress / backlog | `gh issue list` |
+| In progress / backlog | The project's issue tracker (e.g. `gh issue list`), or `docs/apd/todo.md` when there is none |
 | Accept an individual change | Hands-on check via the PR's "How to try it" |
 | The whole product picture | `docs/apd/design.md` |
 
@@ -169,7 +169,7 @@ When Build is complete, write it in the "## How to try it" section of the PR bod
 
 ### Backlog
 
-If the project has an issue tracker, use it as **the backlog**: whatever CLAUDE.md or the user names (GitLab, Linear, Jira, etc.), otherwise GitHub issues when `origin` is on GitHub and `gh` is installed. Credentials are not read to decide. One issue = one cycle is the norm. Cross-linking the issue number with the Spec / PR automatically leaves a trail of the cycle. **Everything is done with the local `gh` CLI** (creating, viewing and commenting on issues, linking them to PRs). There is no need to set up GitHub Actions.
+If the project has an issue tracker, use it as **the backlog**: whatever CLAUDE.md or the user names (GitLab, Linear, Jira, etc.), otherwise GitHub issues when `origin` is on GitHub and `gh` is installed. Credentials are not read to decide. One issue = one cycle is the norm. Cross-linking the issue number with the Spec / PR automatically leaves a trail of the cycle. **On GitHub, everything is done with the local `gh` CLI** (creating, viewing and commenting on issues, linking them to PRs). There is no need to set up GitHub Actions.
 
 Without an issue tracker, use `docs/apd/todo.md` (append-only).
 
@@ -197,19 +197,20 @@ Do not escalate to the human during Build (zero interruptions). If a decision no
 
 Treat every change uniformly as a "cycle". Fixes are made in a new cycle (moving forward, not going back).
 
-| Trigger | Flow |
-|---------|--------|
-| New product / major change of direction | Intent → Spec → Build → hands-on check |
-| New feature | Spec (referencing the existing Design) → Build → hands-on check |
-| Bug fix / spec change | Edit the existing Spec (version↑) → Build → hands-on check |
-| Technical change (refactor etc.) | Decision Record → Build → hands-on check |
+| Trigger | Classification | Flow |
+|---------|------|--------|
+| New product / major change of direction | Design | Intent → Spec → approval → Build → hands-on check |
+| New feature | Spec | Spec (referencing the existing Design) → approval → Build → hands-on check |
+| Spec change / bug caused by the Spec | Spec | Edit the existing Spec (version↑) → approval → Build → hands-on check |
+| Change that does not alter behavior, or is too small for a Spec (refactor etc.) | Plan | Plan in the conversation → approval → Build (technical decisions go to `decisions.md`) → hands-on check |
+| Typo, config value, few-line fix, bug fix with one obvious cause and fix | No design | Build |
 
 ### Bug triage
 
 When a bug report or test failure comes in, the AI first determines the cause:
 
-- **Caused by the Spec** (missing or ambiguous specification) → escalate to the human → cycle that edits the existing Spec
-- **Caused by the Build** (implementation does not match the Spec) → the AI fixes it autonomously → do not raise it to the human
+- **Caused by the Spec** (missing or ambiguous specification) → noticed at the hands-on check; the next cycle edits the existing Spec (version↑)
+- **Caused by the Build** (implementation does not match the Spec) → Build's Spec check detects it and the AI fixes it autonomously
 
 ---
 

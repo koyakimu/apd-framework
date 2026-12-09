@@ -7,7 +7,7 @@ Use only when the user wants a long unattended run. `/goal` is a Claude Code fea
 1. Condense "3. Assemble the completion condition" from SKILL.md to within 4,000 characters to form the condition. Include a turn or time limit
 2. Give the user the condition and the text to send it with `/goal`. Also tell them:
    - Paste it in auto mode (`⏵⏵ auto mode on` in the status bar). If in Manual mode, switch with Shift+Tab. `/goal` does not change the permission mode, so in Manual it will stop at permission prompts
-   - Even in auto mode, it stops on consecutive classifier blocks, `permissions.ask`, and the first read outside the working directory
+   - Even in auto mode, it stops on repeated classifier blocks (3 in a row or 20 in total) and on `permissions.ask`
    - Keep a copy of the condition text. If a turn fails due to authentication failure, running out of credits, unresolvable context overflow, or model unavailability, the goal is cleared automatically, so fix the cause and paste it again (on rate limits the goal remains)
 3. If parallelization is needed, also mention agent teams, dynamic workflows, and `/batch` as options besides subagents
 

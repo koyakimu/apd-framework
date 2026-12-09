@@ -10,7 +10,7 @@ When you receive a request from the user to build or change something, decide wh
 | No design | Typos, config value changes, few-line fixes, bug fixes where the cause and the fix are unambiguous | Implement directly |
 
 - For Design / Spec / Plan, do not write code until the user approves. During the design stage, it is fine to stop and ask about unclear points
-- Once approval is given ("go ahead and implement this", etc.), proceed through implementation, tests and PR without stopping midway. Do not ask the user to enter `/goal` or a command
+- Once approval is given ("go ahead and implement this", etc.), proceed through implementation, tests and PR without stopping midway. Do not ask the user to type a command. The one exception is a `/goal` condition, and only when the user asked for a long unattended run
 - Does not apply to requests that build nothing, such as chat, investigation, answering questions or reviews
 - Does not apply to work delegated to you as a subagent (the parent has already done the design)
 

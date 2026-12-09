@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.8.6] - 2026-12-10
+
+### Fixed — Statements that no longer match Claude Code (checked against 2.1.340)
+
+- **The rules no longer contain `${CLAUDE_PLUGIN_ROOT}`** (`rules/apd/00-principles.md`, `03-documents.md`): the variable is substituted only in skill, command and agent content, so in the copies under a project's `.claude/rules/apd/` it stayed as literal text that Claude could not open. The rules now name the plugin's `templates/…`, and the skills keep giving the full path. This had regressed in 3.8.4
+- **`scripts/verify-migration.sh` finds the plugin from its own location**: `CLAUDE_PLUGIN_ROOT` is not set in commands Claude runs, so the comparison of `.claude/rules/apd/` with the plugin's rules was always skipped. `skills/migrate/SKILL.md` now gives the script's full path in all three places
+- **Auto mode no longer asks before the first read outside the working directory** (removed in Claude Code 2.1.339): dropped from the expected stops in `rules/apd/01-phases.md`, `skills/go/goal.md` and `APD-FRAMEWORK.md`
+- **Dynamic workflows and `/batch`**: 16 concurrent agents is the default, not a fixed limit, and a run also pauses for a usage-limit wait; `/batch` works with a git repository or a `WorktreeCreate` hook, and a subagent opens a PR or reports what happened
+- **"the Task tool"** is now "the task-tracking tools (`TaskCreate` etc.)", which current models do not have by default; removed from the list of built-in features in `00-principles.md`
+- **`hooks/session-start.md` no longer contradicts `skills/go/goal.md`**: it said never to ask the user to enter `/goal`, while the `/goal` steps hand the user the condition to paste. The hook now names that one exception
+
+### Fixed — Reference docs out of step with the rules
+
+- **`APD-FRAMEWORK.md`**: the cycle table has the classification column, the Plan row and the No design row; bug triage no longer says "escalate to the human"; the Spec section list and the review-surface section match the rules
+- **`QUICKREF.md`**: "send back" is "next cycle"; the decision flow matches the decision priority in `00-principles.md`
+- **`MIGRATION.md`**: says the plugin has a SessionStart hook; the smoke test no longer tells the reader to run `/apd:go` (it starts a real Build); the advice for leftover `amendment_id` / `patch_id` is to fold the file, as `scripts/verify-migration.sh` now also says
+- **`status` is not a Spec frontmatter field**: removed from `00-principles.md` and `skills/status/SKILL.md` (the template never had it)
+- **READMEs**: `--case` takes a name glob; the unconfirmed remark about repeating the flag is removed. `README.md` now mentions the reference docs, as `README.ja.md` did
+
+### Changed
+
+- **Templates start with the frontmatter**: the HTML comment that preceded `---` in four templates made the frontmatter of a copied file (`docs/apd/todo.md` from `/apd:init`) invalid. The comment now follows the frontmatter
+- **`marketplace.json` no longer repeats `description`, `author`, `homepage`, `license` and `keywords`**: for a relative-path source Claude Code reads them from `plugin.json`, and the copy of `author` hid `author.url`
+- **CI**: `actions/checkout` v4 → v7; ShellCheck also covers `evals/_fixture/fixture.sh`
+
 ## [3.8.5] - 2026-11-02
 
 ### Added — Eval cases for the classification boundaries

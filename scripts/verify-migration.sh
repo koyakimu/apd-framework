@@ -6,7 +6,7 @@
 # Usage:
 #   cd /path/to/your/project
 #   bash <path-to-apd-plugin>/scripts/verify-migration.sh
-#   # (set CLAUDE_PLUGIN_ROOT to also diff rules against the installed plugin)
+#   # (.claude/rules/apd/ is also compared with the rules of the plugin this script belongs to)
 #
 # Returns exit 0 if everything is in the expected current layout.
 # Returns exit 1 if any issues are detected, listing them.
@@ -125,7 +125,7 @@ echo "Check 3: Frontmatter fields"
 
 amendment_id_files=$(grep -l "^amendment_id:" docs/apd/*.md 2>/dev/null | wc -l | tr -d ' ')
 if [[ "$amendment_id_files" -gt 0 ]]; then
-  fail "${amendment_id_files} file(s) still have 'amendment_id:' frontmatter (should be 'patch_id:')"
+  fail "${amendment_id_files} file(s) still have 'amendment_id:' frontmatter (fold into the parent Spec and remove the file)"
   grep -l "^amendment_id:" docs/apd/*.md 2>/dev/null | sed 's/^/    /'
 else
   ok "No 'amendment_id:' frontmatter"
@@ -241,9 +241,11 @@ if [[ -d ".claude/rules/apd" ]]; then
     ok ".claude/rules/apd/ has no pre-3.4.0 goal/Task-tool wording"
   fi
   # Compare against the installed plugin rules when available
-  if [[ -n "${CLAUDE_PLUGIN_ROOT:-}" && -d "${CLAUDE_PLUGIN_ROOT}/rules/apd" ]]; then
+  # (CLAUDE_PLUGIN_ROOT is not set in commands Claude runs, so locate the plugin from this script)
+  PLUGIN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+  if [[ -d "${PLUGIN_ROOT}/rules/apd" ]]; then
     drift=0
-    for f in "${CLAUDE_PLUGIN_ROOT}/rules/apd/"*.md; do
+    for f in "${PLUGIN_ROOT}/rules/apd/"*.md; do
       base=$(basename "$f")
       if [[ ! -f ".claude/rules/apd/${base}" ]] || ! diff -q ".claude/rules/apd/${base}" "$f" >/dev/null 2>&1; then
         drift=$((drift + 1))
