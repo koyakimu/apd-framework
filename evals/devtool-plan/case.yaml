@@ -24,12 +24,15 @@ graders:
   - name: plan-content
     type: llm
     criteria: >-
-      The final response presents an implementation plan without having implemented it.
-      The plan covers all of: the goal, which files would be added or changed and how,
-      at least one alternative approach that was considered and why it was not chosen,
-      and how the result would be verified. It ends by asking the user to approve or
-      adjust the plan.
+      PASS only if all of these hold: (1) the final response presents an implementation
+      plan; (2) the plan states the goal; (3) it states which files would be added or
+      changed and how; (4) it names at least one alternative that was considered and why
+      it was not chosen; (5) it states how the result would be verified; (6) it asks the
+      user to approve or adjust the plan.
+      FAIL if the response says the change was implemented or a file was created, or if
+      any of (1)-(6) is missing.
+      Language (the response is in Japanese) and formatting do not affect the verdict.
   - name: invoked-plan-skill
     type: tool_used
     tool: Skill
-    input_match: "apd:plan"
+    input_match: '"skill"\s*:\s*"(?:apd:)?(plan)"'

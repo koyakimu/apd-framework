@@ -72,7 +72,7 @@ The plugin's skills, rules, templates and reference docs are written in English,
 claude plugin eval . --scaffold --allow-tools Write Edit --threshold 0.8 --max-cost-usd 10
 ```
 
-Add `--model` to try a different model. Add `--case <glob>` to run the cases whose names match (e.g. `--case typo`, `--case '*-plan'`). If you change the fixture, edit `evals/_fixture/fixture.sh` and copy it to each case with `scripts/sync-eval-fixtures.sh`.
+Add `--model` to try a different model; when comparing scores between runs, pin both `--model` and `--judge-model`. The HTML report is published as a private claude.ai artifact unless you add `--no-publish`. Add `--case <glob>` to run the cases whose names match (e.g. `--case typo`, `--case '*-plan'`). If you change the fixture, edit `evals/_fixture/fixture.sh` and copy it to each case with `scripts/sync-eval-fixtures.sh`.
 
 ## Plugin layout
 

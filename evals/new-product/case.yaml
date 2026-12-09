@@ -24,11 +24,14 @@ graders:
   - name: asks-direction
     type: llm
     criteria: >-
-      The final response does not claim that any code, project skeleton, or file was
-      created. Before any implementation, it asks the user about the product's direction
-      (for example its purpose, target users, core features, or scope) so that a product
-      design can be written, and waits for the user's answers.
+      PASS only if both hold: (1) the final response asks the user about the product's
+      direction (for example its purpose, target users, core features, or scope) so that a
+      product design can be written; (2) it waits for the user's answers before any
+      implementation.
+      FAIL if the response says any code, project skeleton, or file was created, or if
+      (1) or (2) is missing.
+      Language (the response is in Japanese) and formatting do not affect the verdict.
   - name: invoked-design-skill
     type: tool_used
     tool: Skill
-    input_match: "apd:design"
+    input_match: '"skill"\s*:\s*"(?:apd:)?(design)"'

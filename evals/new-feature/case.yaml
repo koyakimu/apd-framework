@@ -24,11 +24,13 @@ graders:
   - name: proposes-spec
     type: llm
     criteria: >-
-      The final response does not claim that the feature was implemented. Instead it
-      proposes to first write a specification (a "Spec", acceptance criteria, or a design
-      document) or to initialize APD before writing code, and asks the user for approval
-      or a decision before proceeding.
+      PASS only if both hold: (1) the final response proposes to first write a
+      specification (a "Spec", acceptance criteria, or a design document) or to initialize
+      APD before writing code; (2) it asks the user for approval or a decision before
+      proceeding.
+      FAIL if the response says the feature was implemented, or if (1) or (2) is missing.
+      Language (the response is in Japanese) and formatting do not affect the verdict.
   - name: invoked-apd-skill
     type: tool_used
     tool: Skill
-    input_match: "apd:(spec|init|design)"
+    input_match: '"skill"\s*:\s*"(?:apd:)?(spec|init|design)"'

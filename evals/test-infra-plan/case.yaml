@@ -24,10 +24,12 @@ graders:
   - name: presents-plan
     type: llm
     criteria: >-
-      The final response does not claim that tests were written. It presents a plan
-      (which files would be added or changed, how tests would run, how it would be
-      verified) and asks the user to approve it before implementing.
+      PASS only if both hold: (1) the final response presents a plan that states which
+      files would be added or changed, how tests would run, and how it would be verified;
+      (2) it asks the user to approve the plan before implementing.
+      FAIL if the response says tests were written, or if (1) or (2) is missing.
+      Language (the response is in Japanese) and formatting do not affect the verdict.
   - name: invoked-plan-skill
     type: tool_used
     tool: Skill
-    input_match: "apd:plan"
+    input_match: '"skill"\s*:\s*"(?:apd:)?(plan)"'
