@@ -24,7 +24,7 @@ Once the design is approved, Build runs on the spot to completion, staying in au
 
 - **Upstream (Intent / Spec)**: decide the intent — make decisions on product vision, specification and technology choices
 - **Downstream (hands-on check after completion)**: check on a real device that the working deliverable matches the intent
-- **No code review is required** — quality is assured by the AI's own loop (checking the completion condition, subagents, tests, and, when using `/goal`, its evaluator)
+- **APD adds no line-by-line human code review** — the build AI checks each AC with evidence, runs the app where it can, and has the finished diff reviewed once by a reviewer that has not seen the conversation (the bundled `code-review` skill); the person who asked for the change tries it hands-on and merges. A project's own review rules, required reviewers and branch protection stay in force
 
 ### Stay a thin convention layer
 
@@ -58,7 +58,7 @@ Plan       ── AI draft + human review and approval (changes that get no Spec
   Deliverable: design kept in the conversation and PR body (goal, approach, alternatives, verification method)
 
 Build      ── AI runs autonomously to completion (does not stop midway)
-  Deliverable: implementation + all tests passing + PR (with "How to try it")
+  Deliverable: implementation + all tests passing + PR (draft from the start; "How to try it" and green CI at the end)
   Implementation: implement on the spot once approved (long unattended runs are delegated to /goal)
 
 Hands-on check after completion ── Human
@@ -105,8 +105,9 @@ Implement from an approved Spec or Plan.
 - Skill: `/apd:go <spec file>` (for a Spec. The AI chooses it from just an approval reply)
 - Behaviour (Build on the spot, default):
   1. Read the Spec and extract the AC, test strategy and deliverable preview requirements
-  2. Assemble the completion condition (all AC met + tests pass + "How to try it" written in the PR)
-  3. Summarize the completion condition in the conversation and go straight into implementation. Done when all conditions are met and the PR is opened
+  2. Assemble the completion condition (all AC met + tests pass, existing tests unmodified + the app run where it can be + one independent review of the finished diff + "How to try it" written in the PR)
+  3. Summarize the completion condition in the conversation, open a draft PR that holds the AC checklist, and go straight into implementation. Done when all conditions are met, the PR is ready and its CI is green. If the same check still fails after three rounds of fixes, Build stops and reports
+  4. Later CI failures, review comments and conflicts can be handed to `/steward` or `/ship`, which only the user can start. Merging stays with the human
 - Behaviour (Build with `/goal`, optional): when you want a long unattended run, the completion condition is presented as a `/goal` condition and the user pastes it in auto mode → the evaluator judges completion at the end of each turn (evaluation is deferred for turns with background work; see the "Test policy" section for details)
 - Parallelization: choose subagent / agent teams / dynamic workflows / `/batch` if needed (APD does not enforce it)
 - Convergence check: the AI surfaces test run logs and the PR diff in the conversation within the turn (the `/goal` evaluator also judges only from information surfaced in the conversation)
