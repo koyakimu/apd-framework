@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.10.0] - 2026-12-10
+
+### Changed — Approval no longer depends on reading the Spec files (#63)
+
+- **`apd:spec` asks for approval with a one-screen summary**: what the user will be able to do, what is not included, how they will check it afterwards, the decisions needed (options and a recommendation, hard-to-undo ones first), and what was filled in by inference. The format checklist (a table of ✅ per section) is now the AI's own check before presenting and is not shown
+- **The user no longer edits `decisions.md`**: the AI records the Decision and Reason from the user's answer in the conversation; "go with the recommendations" is an answer
+- **A Spec that changes a screen or the flow between screens gets a deliverable preview before approval** (a static HTML mock or a Mermaid diagram), linked from the summary. For other Specs a preview stays optional (`rules/apd/05-deliverable-preview.md`)
+- **`apd:design` asks for approval the same way**, with a summary in place of the six-item checklist
+- **`apd:design` constraints give their reasons and no longer set hard minimums** ("at least 5 What Not items", "at least 10 FAQ questions"), which padded small products (#59)
+- The READMEs, `QUICKREF.md` and `rules/apd/01-phases.md` describe the new approval; `README.md` and `README.ja.md` also describe the Build flow of 3.9.0
+
 ## [3.9.0] - 2026-12-10
 
 ### Changed — Build is checked once by a reviewer that did not write it, and by running the app (#57)
