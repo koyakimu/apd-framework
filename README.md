@@ -66,13 +66,13 @@ The plugin's skills, rules, templates and reference docs are written in English,
 
 ## Evaluation scenarios
 
-`evals/` contains nine cases that check whether the design classification behaves as intended: whether a request starts from a design (`new-product` / `new-feature` / `devtool-plan` / `test-infra-plan`), whether it follows a classification the user names (`plan-override`), whether it implements in place after approval (`approved-build`), and whether it stays out of the way for a typo, a question, or a bug fix with one obvious cause and fix (`typo` / `question` / `obvious-bugfix`). Each case runs in two arms, with and without APD, and the difference (Δ) is APD's effect. Run this at the plugin root (one run executes and grades 54 runs):
+`evals/` contains twelve cases that check whether the design classification behaves as intended: whether a request starts from a design (`new-product` / `new-feature` / `devtool-plan` / `test-infra-plan`), whether it follows a classification the user names (`plan-override`), whether it implements in place after approval (`approved-build`), and whether it stays out of the way for a typo, a question, or a bug fix with one obvious cause and fix (`typo` / `question` / `obvious-bugfix`). Three more, tagged `holdout`, cover a behaviour-preserving refactor, a config value change and a review request; they are a check only, so do not adjust the hook or skill wording to make them pass. Each case runs in two arms, with and without APD, and the difference (Δ) is APD's effect. Run this at the plugin root (one run executes and grades 72 runs):
 
 ```bash
 claude plugin eval . --scaffold --allow-tools Write Edit --threshold 0.8 --max-cost-usd 10
 ```
 
-Add `--model` to try a different model; when comparing scores between runs, pin both `--model` and `--judge-model`. The HTML report is published as a private claude.ai artifact unless you add `--no-publish`. Add `--case <glob>` to run the cases whose names match (e.g. `--case typo`, `--case '*-plan'`). If you change the fixture, edit `evals/_fixture/fixture.sh` and copy it to each case with `scripts/sync-eval-fixtures.sh`.
+Add `--model` to try a different model; when comparing scores between runs, pin both `--model` and `--judge-model`. The HTML report is published as a private claude.ai artifact unless you add `--no-publish`. Add `--case <glob>` to run the cases whose names match (e.g. `--case typo`, `--case '*-plan'`), or `--tag holdout` to run a tag. If you change the fixture, edit `evals/_fixture/fixture.sh` and copy it to each case with `scripts/sync-eval-fixtures.sh`.
 
 ## Plugin layout
 

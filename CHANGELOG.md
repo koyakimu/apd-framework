@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.11.1] - 2026-12-10
+
+### Fixed — Findings of `/doctor prompt-audit` on the rules and skills
+
+- **`skills/spec/previews.md` contradicted itself**: one line required a preview for a Spec that changes a screen, another said simple changes do not need one. Both now say the same; a preview for a screen change exists before approval, and Build may generate only the optional ones
+- **`apd:design` names its template** (`templates/design.md`): it told Claude to use the template's sections without giving the path, so the frontmatter keys had to be guessed
+- **`apd:go` no longer caps the completion-condition summary at "3–5 lines"**, which dropped AC for Specs with more than five; the full checklist is in the draft PR
+- **`rules/apd/02-cycle-flow.md`**: for a Plan, the decisions approved in the Plan are appended to `decisions.md` before Build (it read as if Build appended whatever it decided)
+- **Rules no longer explain what APD used to do** (`06-git-strategy.md` "no worktree management scripts of its own", `07-next-step.md` on hooks and scripts). `06-git-strategy.md` says "the repository's default branch", not `main`
+- **`apd:spec`**: the decision entry format, a copy of `templates/decision.md`, is a pointer to it
+
+### Added
+
+- **`icon` in `plugin.json`**, pointing at the listing icon the plugin already ships; the official directory reads the field, not the file
+- **Three held-out eval cases** (`holdout-refactor-plan`, `holdout-config-value`, `holdout-review-request`, tag `holdout`): not used to adjust the hook or skill wording. First run, with APD: 100% on all three; without APD: 0% on the refactor (it was carried out without a plan), 100% on the other two
+
 ## [3.11.0] - 2026-12-10
 
 ### Changed — Less text loaded in every session: phase-only content moved from the rules into the skills (#58)

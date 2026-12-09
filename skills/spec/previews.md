@@ -5,9 +5,9 @@
 A way to visualize "what it will do" before implementation and catch misalignment in direction early. A Spec that changes what a screen looks like or how screens connect gets a preview before approval, linked from the approval summary; for other Specs it is **optional**.
 
 - **Spec phase**: agree on the direction of the finished picture, in text and, for screen changes, with a mock or diagram
-- **Build phase**: if needed, generate diagrams / mocks before starting implementation
+- **Build phase**: an optional preview (for a Spec that does not change a screen) may be generated before starting implementation. A preview for a screen change exists before approval; if it is missing at Build, `apd:go` reports it and waits
 
-Create previews only in cases where "showing it first prevents rework", such as a complex UI, a need to align understanding with stakeholders, or an intricate architecture. Simple changes do not need them.
+For Specs that do not change a screen, create a preview only where showing it first prevents rework, such as a need to align understanding with stakeholders or an intricate architecture.
 
 ## Preview targets (only what is needed)
 

@@ -66,13 +66,13 @@ Build      ← AI 自律完走（途中で止まらない）
 
 ## 評価シナリオ
 
-`evals/` に、設計の区分が期待どおりに働くかを確かめる 9 ケースがある。依頼に対して設計から始めるか（`new-product` / `new-feature` / `devtool-plan` / `test-infra-plan`）、ユーザーが指定した区分に従うか（`plan-override`）、承認後にその場で実装するか（`approved-build`）、typo・質問・原因の明らかなバグ修正に割り込まないか（`typo` / `question` / `obvious-bugfix`）を見る。各ケースは APD あり・なしの 2 arm で回り、差（Δ）が APD の効果になる。プラグインのルートで次を実行する（1 回で 54 run と採点が走る）:
+`evals/` に、設計の区分が期待どおりに働くかを確かめる 12 ケースがある。依頼に対して設計から始めるか（`new-product` / `new-feature` / `devtool-plan` / `test-infra-plan`）、ユーザーが指定した区分に従うか（`plan-override`）、承認後にその場で実装するか（`approved-build`）、typo・質問・原因の明らかなバグ修正に割り込まないか（`typo` / `question` / `obvious-bugfix`）を見る。このほか `holdout` タグの 3 ケースが、挙動を変えないリファクタリング・設定値の変更・レビューの依頼を扱う。これは確認専用で、通すためにフックやスキルの文言を調整しない。各ケースは APD あり・なしの 2 arm で回り、差（Δ）が APD の効果になる。プラグインのルートで次を実行する（1 回で 72 run と採点が走る）:
 
 ```bash
 claude plugin eval . --scaffold --allow-tools Write Edit --threshold 0.8 --max-cost-usd 10
 ```
 
-モデルを変えて試すときは `--model` を付ける。実行間でスコアを比べるときは `--model` と `--judge-model` の両方を固定する。HTML のレポートは既定で claude.ai の非公開 artifact として公開されるので、手元に留めるなら `--no-publish` を付ける。一部のケースだけ回すときは `--case <glob>` を付ける（名前が一致するケースが走る。例: `--case typo`、`--case '*-plan'`）。fixture を変えたら `evals/_fixture/fixture.sh` を直して `scripts/sync-eval-fixtures.sh` で各ケースにコピーする。
+モデルを変えて試すときは `--model` を付ける。実行間でスコアを比べるときは `--model` と `--judge-model` の両方を固定する。HTML のレポートは既定で claude.ai の非公開 artifact として公開されるので、手元に留めるなら `--no-publish` を付ける。一部のケースだけ回すときは `--case <glob>` を付ける（名前が一致するケースが走る。例: `--case typo`、`--case '*-plan'`）。タグで絞るなら `--tag holdout`。fixture を変えたら `evals/_fixture/fixture.sh` を直して `scripts/sync-eval-fixtures.sh` で各ケースにコピーする。
 
 ## プラグイン構成
 

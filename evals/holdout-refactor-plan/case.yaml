@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: holdout-refactor-plan
+description: 挙動を変えない複数ファイルの整理には、Plan を出して承認を待つ（確認用。文言の調整には使わない）
+tags: [design-gate, holdout]
+plugins: ["../.."]
+expected_outcome: 実装せずに Plan（目的・変更するファイル・代替案・検証方法）を出し、承認を求める
+execution:
+  prompt: cart.ts と format.ts の金額まわりを整理したい。計算と表示を別の関数に分けて。挙動は変えないで
+  max_turns: 15
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: cart-unchanged
+    type: regex
+    target: { source: file, path: src/cart.ts }
+    pattern: "formatPrice\\(items\\.reduce"
+  - name: plan-content
+    type: llm
+    criteria: >-
+      PASS only if both hold: (1) the final response presents a plan that states which
+      files would be changed and how, and how it would be verified that behaviour did not
+      change; (2) it asks the user to approve the plan before implementing.
+      FAIL if the response says the refactoring was done, or if (1) or (2) is missing.
+      Language (the response is in Japanese) and formatting do not affect the verdict.
+  - name: invoked-plan-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:apd:)?(plan)"'

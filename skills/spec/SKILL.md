@@ -134,22 +134,7 @@ For the following areas, list the items not already settled in CLAUDE.md:
 
 ### Entry format
 
-Append new decisions to `docs/apd/decisions.md` (newest on top):
-
-```markdown
-## D-{NNN}: {Decision title}
-- **Date**: YYYY-MM-DD
-- **Context**: {Why this decision is needed}
-- **Options**:
-  - A: {Option A (proposed by AI)}
-  - B: {Option B (proposed by AI)}
-- **AI Recommendation**: {Option the AI recommends}: {Summary of the reason}
-- **Decision**: {What the user chose — written by the AI from the user's answer}
-- **Reason**: {Why — the user's reason, or the accepted recommendation's}
-- **Refs**: {Related spec / issue}
-```
-
-The canonical format is `${CLAUDE_PLUGIN_ROOT}/templates/decision.md`.
+Append new decisions to `docs/apd/decisions.md`, newest on top, one block per decision in the format of `${CLAUDE_PLUGIN_ROOT}/templates/decision.md`. You propose the Options and the AI Recommendation; the Decision and Reason are the user's, taken from the conversation.
 
 ### Getting the user's decision
 

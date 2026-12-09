@@ -63,7 +63,7 @@ If the dialogue produces "ideas outside this Design's scope that should be consi
 
 ## Output
 
-Write the Design document to `docs/apd/design.md` in Markdown (with YAML frontmatter). If CLAUDE.md defines a format, follow it.
+Write the Design document to `docs/apd/design.md`, following `${CLAUDE_PLUGIN_ROOT}/templates/design.md` (Markdown with YAML frontmatter). If CLAUDE.md defines a format, follow it.
 
 ## Review
 

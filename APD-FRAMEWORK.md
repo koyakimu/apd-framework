@@ -203,7 +203,7 @@ Treat every change uniformly as a "cycle". Fixes are made in a new cycle (moving
 | New product / major change of direction | Design | Intent → Spec → approval → Build → hands-on check |
 | New feature | Spec | Spec (referencing the existing Design) → approval → Build → hands-on check |
 | Spec change / bug caused by the Spec | Spec | Edit the existing Spec (version↑) → approval → Build → hands-on check |
-| Change that does not alter behavior, or is too small for a Spec (refactor etc.) | Plan | Plan in the conversation → approval → Build (technical decisions go to `decisions.md`) → hands-on check |
+| Change that does not alter behavior, or is too small for a Spec (refactor etc.) | Plan | Plan in the conversation → approval → the decisions approved in the Plan go to `decisions.md` → Build → hands-on check |
 | Typo, config value, few-line fix, bug fix with one obvious cause and fix | No design | Build |
 
 ### Bug triage
@@ -226,7 +226,7 @@ Create from `main` and merge via PR when the cycle is complete.
 
 ### Parallel execution
 
-When running multiple tasks in parallel during Build, use git worktree. Claude Code subagents can start with file isolation via `isolation: "worktree"`, so APD has no worktree management scripts of its own.
+When running multiple tasks in parallel during Build, use git worktrees: launch the subagents that modify files with `isolation: "worktree"`.
 
 ### Commit conventions
 
